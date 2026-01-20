@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- SECTION 1 -->
+    <div class="section section-top">
+      <div class="card profile">
+        <div class="pfp"></div>
+        <h2>Student Name</h2>
+        <p>Roll No: XXXXX</p>
+        <p>Program: B.Tech</p>
+      </div>
+
+      <div class="card timetable">
+        <h3>Today's Timetable</h3>
+        <ul>
+          <li>09:00 – Subject A</li>
+          <li>10:00 – Subject B</li>
+          <li>12:00 – Lab</li>
+          <li>14:00 – Subject C</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section section-bottom">
+      <div class="card">
+        <h3>Credits</h3>
+        <div class="circle-container">
+          <div id="creditsOuter" class="circle outer"></div>
+          <div id="creditsInner" class="circle inner"></div>
+        </div>
+        <div class="legend stack">
+          <span class="earned">Earned</span>
+          <span class="remaining">Remaining</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Attendance</h3>
+        <div id="attendanceCircle" class="circle single"></div>
+        <div class="legend stack">
+          <span class="sub1">Subject 1</span>
+          <span class="sub2">Subject 2</span>
+          <span class="sub3">Subject 3</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Learning Hours</h3>
+        <div id="learningCircle" class="circle single"></div>
+        <div class="legend stack">
+          <span class="sub1">Subject 1</span>
+          <span class="sub2">Subject 2</span>
+          <span class="sub3">Subject 3</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

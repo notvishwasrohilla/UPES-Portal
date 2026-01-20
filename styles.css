@@ -1,0 +1,123 @@
+* {
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0f1220;
+  color: #eaeaf0;
+}
+
+.dashboard {
+  min-height: 100vh;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* SECTIONS */
+.section {
+  display: grid;
+  gap: 24px;
+}
+
+/* TOP SECTION */
+.section-top {
+  grid-template-columns: 1.3fr 2fr;
+}
+
+/* BOTTOM SECTION */
+.section-bottom {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* CARDS */
+.card {
+  background: #181c2f;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* PROFILE */
+.profile {
+  text-align: center;
+}
+
+.pfp {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #666, #222);
+  margin: 0 auto 12px;
+}
+
+/* CIRCLES */
+.circle-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  margin: 16px auto;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+.outer {
+  width: 150px;
+  height: 150px;
+  background: #334155;
+}
+
+.inner {
+  width: 95px;
+  height: 95px;
+  position: absolute;
+  top: 27px;
+  left: 27px;
+}
+
+.single {
+  width: 150px;
+  height: 150px;
+  margin: 16px auto;
+  background: #334155;
+}
+
+/* LEGENDS */
+.legend {
+  font-size: 13px;
+}
+
+.legend span {
+  display: block;
+  margin: 4px 0;
+}
+
+.legend span::before {
+  content: "● ";
+}
+
+.earned { color: #4ade80; }
+.remaining { color: #f87171; }
+
+.sub1 { color: #38bdf8; }
+.sub2 { color: #facc15; }
+.sub3 { color: #a78bfa; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .section-top {
+    grid-template-columns: 1fr;
+  }
+
+  .section-bottom {
+    grid-template-columns: 1fr;
+  }
+}
