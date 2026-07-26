@@ -56,70 +56,79 @@
           <p class="muted">B.Tech (Hons.) CSE · Semester 7 · 2026–27</p>
         </div>
 
-        <!-- Bento grid -->
-        <section class="bento" id="bento">
-          <div class="tile tile--metric t-attendance">
-            <span class="metric-label">Attendance</span>
-            <span class="metric-value success">86%</span>
-          </div>
-          <div class="tile tile--metric t-cgpa">
-            <span class="metric-label">CGPA</span>
-            <span class="metric-value">8.4</span>
-          </div>
-          <div class="tile tile--metric t-credits">
-            <span class="metric-label">Credits earned</span>
-            <span class="metric-value">142<span class="metric-sub">/200</span></span>
-          </div>
-          <div class="tile tile--metric tile--danger t-fees">
-            <span class="metric-label danger">Fees due</span>
-            <span class="metric-value danger">₹2.76L</span>
+        <div class="dashboard">
+
+          <!-- Metrics row -->
+          <div class="metrics">
+            <div class="tile tile--metric"><span class="metric-label">Attendance</span><span class="metric-value success">86%</span></div>
+            <div class="tile tile--metric"><span class="metric-label">CGPA</span><span class="metric-value">8.4</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Credits earned</span><span class="metric-value">142<span class="metric-sub">/200</span></span></div>
+            <div class="tile tile--metric tile--danger"><span class="metric-label danger">Fees due</span><span class="metric-value danger">₹2.76L</span></div>
           </div>
 
-          <div class="tile tile--schedule">
-            <div class="tile-head">
-              <h2>Today's schedule</h2>
-              <span class="link">Thu, 23 Jul</span>
+          <!-- Main widgets -->
+          <div class="dash-body">
+            <div class="tile tile--schedule">
+              <div class="tile-head"><h2>Today's schedule</h2><span class="link">Thu, 23 Jul</span></div>
+              <ul class="schedule">
+                <li class="schedule-item"><span class="time">09:00</span><span class="rail-bar" style="--rail: var(--c-blue)"></span><span class="s-body"><span class="s-title">Information &amp; Cyber Security</span><span class="s-meta">Room 4-201 · Dr. Richa Kumari</span></span></li>
+                <li class="schedule-item"><span class="time">11:00</span><span class="rail-bar" style="--rail: var(--c-teal)"></span><span class="s-body"><span class="s-title">Software Engineering Lab</span><span class="s-meta">Lab 7 · Hybrid</span></span></li>
+                <li class="schedule-item"><span class="time">14:00</span><span class="rail-bar" style="--rail: var(--c-pink)"></span><span class="s-body"><span class="s-title">Cloud Computing</span><span class="s-meta">Virtual class</span></span></li>
+              </ul>
             </div>
-            <ul class="schedule">
-              <li class="schedule-item">
-                <span class="time">09:00</span>
-                <span class="rail" style="--rail: var(--c-blue)"></span>
-                <span class="s-body"><span class="s-title">Information &amp; Cyber Security</span><span class="s-meta">Room 4-201 · Dr. Richa Kumari</span></span>
-              </li>
-              <li class="schedule-item">
-                <span class="time">11:00</span>
-                <span class="rail" style="--rail: var(--c-teal)"></span>
-                <span class="s-body"><span class="s-title">Software Engineering Lab</span><span class="s-meta">Lab 7 · Hybrid</span></span>
-              </li>
-              <li class="schedule-item">
-                <span class="time">14:00</span>
-                <span class="rail" style="--rail: var(--c-pink)"></span>
-                <span class="s-body"><span class="s-title">Cloud Computing</span><span class="s-meta">Virtual class</span></span>
-              </li>
-            </ul>
-          </div>
 
-          <div class="tile tile--fees">
-            <h2>Fees</h2>
-            <div class="fee-amount"><span class="danger">₹2,76,500</span><span class="muted"> due</span></div>
-            <button class="btn btn--primary">Pay now</button>
-          </div>
+            <div class="tile tile--attend">
+              <h2>Attendance by subject</h2>
+              <div class="chart">
+                <div class="bar-col"><div class="bar" style="height:82%"></div><span class="bar-lbl">ICS</span></div>
+                <div class="bar-col"><div class="bar" style="height:91%"></div><span class="bar-lbl">SE</span></div>
+                <div class="bar-col"><div class="bar bar--warn" style="height:58%"></div><span class="bar-lbl">CC</span></div>
+                <div class="bar-col"><div class="bar" style="height:95%"></div><span class="bar-lbl">DAA</span></div>
+                <div class="bar-col"><div class="bar" style="height:78%"></div><span class="bar-lbl">DBMS</span></div>
+              </div>
+            </div>
 
-          <div class="tile tile--quick">
-            <h2>Quick actions</h2>
-            <div class="chips">
-              <span class="chip"><i class="ti ti-ticket"></i>Hall ticket</span>
-              <span class="chip"><i class="ti ti-file-text"></i>Transcript</span>
-              <span class="chip"><i class="ti ti-plus"></i>New request</span>
+            <div class="tile tile--progress">
+              <h2>Program progress</h2>
+              <div class="progress-row"><div class="progress-lbl"><span>Credits</span><span>142 / 200</span></div><div class="progress-track"><div class="progress-fill" style="width:71%"></div></div></div>
+              <div class="progress-row"><div class="progress-lbl"><span>Specialization · IoT</span><span>60%</span></div><div class="progress-track"><div class="progress-fill progress-fill--teal" style="width:60%"></div></div></div>
+              <div class="progress-row"><div class="progress-lbl"><span>Semester 7</span><span>28%</span></div><div class="progress-track"><div class="progress-fill" style="width:28%"></div></div></div>
+            </div>
+
+            <div class="tile tile--deadlines">
+              <div class="tile-head"><h2>Upcoming exams &amp; deadlines</h2><span class="link">View all</span></div>
+              <div class="deadline"><span class="date-chip date-chip--danger">09 Sep</span><span>End-semester exam registration opens</span></div>
+              <div class="deadline"><span class="date-chip">28 Jul</span><span>Software Engineering project submission</span></div>
+              <div class="deadline"><span class="date-chip">30 Jul</span><span>DAA quiz 2</span></div>
             </div>
           </div>
 
-          <div class="tile tile--notices">
-            <h2>Notices</h2>
-            <p class="notice-line"><i class="ti ti-alert-triangle"></i> Exam registration opens 9 Sep</p>
-            <p class="notice-line"><i class="ti ti-message-2"></i> 2 open service requests</p>
-          </div>
-        </section>
+          <!-- Right rail -->
+          <aside class="rail">
+            <div class="tile rail-cal">
+              <div class="tile-head"><h2>July 2026</h2><span class="cal-nav"><i class="ti ti-chevron-left"></i><i class="ti ti-chevron-right"></i></span></div>
+              <div class="cal-grid cal-dow"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+              <div class="cal-grid cal-days">
+                <span class="dim">21</span><span class="dim">22</span><span class="today">23</span><span>24</span><span>25</span><span class="dim">26</span><span class="dim">27</span>
+                <span class="has-dot">28</span><span>29</span><span class="has-dot">30</span><span>31</span><span></span><span></span><span></span>
+              </div>
+            </div>
+
+            <div class="tile rail-week">
+              <h2>This week</h2>
+              <div class="week-item"><i class="ti ti-clipboard-text"></i><div><div class="wi-title">SE project submission</div><div class="wi-date">Mon 28 Jul</div></div></div>
+              <div class="week-item"><i class="ti ti-book"></i><div><div class="wi-title">DAA quiz 2</div><div class="wi-date">Wed 30 Jul</div></div></div>
+              <div class="week-item"><i class="ti ti-library" style="color:var(--danger)"></i><div><div class="wi-title">Library book due</div><div class="wi-date">Fri 01 Aug</div></div></div>
+            </div>
+
+            <div class="tile rail-notif">
+              <h2>Notifications</h2>
+              <div class="notif-line">Grades posted for Compiler Design</div>
+              <div class="notif-line">Service request SR-95088 closed</div>
+            </div>
+          </aside>
+
+        </div>
       </main>
     </div>
   </div>
