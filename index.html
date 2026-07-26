@@ -2,67 +2,126 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Student Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="dashboard">
+  <div class="app">
 
-    <!-- SECTION 1 -->
-    <div class="section section-top">
-      <div class="card profile">
-        <div class="pfp"></div>
-        <h2>Student Name</h2>
-        <p>Roll No: XXXXX</p>
-        <p>Program: B.Tech</p>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
       </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#" class="nav-item is-active" data-page="dashboard"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="#" class="nav-item" data-page="profile"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="#" class="nav-item" data-page="timetable"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="#" class="nav-item" data-page="attendance"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="#" class="nav-item" data-page="courses"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="#" class="nav-item" data-page="exams"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="#" class="nav-item" data-page="fees"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="#" class="nav-item" data-page="requests"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item" data-page="circulars"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item" data-page="hostel"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item" data-page="feedback"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
 
-      <div class="card timetable">
-        <h3>Today's Timetable</h3>
-        <ul>
-          <li>09:00 – Subject A</li>
-          <li>10:00 – Subject B</li>
-          <li>12:00 – Lab</li>
-          <li>14:00 – Subject C</li>
-        </ul>
-      </div>
+    <!-- Main -->
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content" id="content">
+        <div class="page-head">
+          <h1>Good evening, Vishwas</h1>
+          <p class="muted">B.Tech (Hons.) CSE · Semester 7 · 2026–27</p>
+        </div>
+
+        <!-- Bento grid -->
+        <section class="bento" id="bento">
+          <div class="tile tile--metric t-attendance">
+            <span class="metric-label">Attendance</span>
+            <span class="metric-value success">86%</span>
+          </div>
+          <div class="tile tile--metric t-cgpa">
+            <span class="metric-label">CGPA</span>
+            <span class="metric-value">8.4</span>
+          </div>
+          <div class="tile tile--metric t-credits">
+            <span class="metric-label">Credits earned</span>
+            <span class="metric-value">142<span class="metric-sub">/200</span></span>
+          </div>
+          <div class="tile tile--metric tile--danger t-fees">
+            <span class="metric-label danger">Fees due</span>
+            <span class="metric-value danger">₹2.76L</span>
+          </div>
+
+          <div class="tile tile--schedule">
+            <div class="tile-head">
+              <h2>Today's schedule</h2>
+              <span class="link">Thu, 23 Jul</span>
+            </div>
+            <ul class="schedule">
+              <li class="schedule-item">
+                <span class="time">09:00</span>
+                <span class="rail" style="--rail: var(--c-blue)"></span>
+                <span class="s-body"><span class="s-title">Information &amp; Cyber Security</span><span class="s-meta">Room 4-201 · Dr. Richa Kumari</span></span>
+              </li>
+              <li class="schedule-item">
+                <span class="time">11:00</span>
+                <span class="rail" style="--rail: var(--c-teal)"></span>
+                <span class="s-body"><span class="s-title">Software Engineering Lab</span><span class="s-meta">Lab 7 · Hybrid</span></span>
+              </li>
+              <li class="schedule-item">
+                <span class="time">14:00</span>
+                <span class="rail" style="--rail: var(--c-pink)"></span>
+                <span class="s-body"><span class="s-title">Cloud Computing</span><span class="s-meta">Virtual class</span></span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="tile tile--fees">
+            <h2>Fees</h2>
+            <div class="fee-amount"><span class="danger">₹2,76,500</span><span class="muted"> due</span></div>
+            <button class="btn btn--primary">Pay now</button>
+          </div>
+
+          <div class="tile tile--quick">
+            <h2>Quick actions</h2>
+            <div class="chips">
+              <span class="chip"><i class="ti ti-ticket"></i>Hall ticket</span>
+              <span class="chip"><i class="ti ti-file-text"></i>Transcript</span>
+              <span class="chip"><i class="ti ti-plus"></i>New request</span>
+            </div>
+          </div>
+
+          <div class="tile tile--notices">
+            <h2>Notices</h2>
+            <p class="notice-line"><i class="ti ti-alert-triangle"></i> Exam registration opens 9 Sep</p>
+            <p class="notice-line"><i class="ti ti-message-2"></i> 2 open service requests</p>
+          </div>
+        </section>
+      </main>
     </div>
-
-    <!-- SECTION 2 -->
-    <div class="section section-bottom">
-      <div class="card">
-        <h3>Credits</h3>
-        <div class="circle-container">
-          <div id="creditsOuter" class="circle outer"></div>
-          <div id="creditsInner" class="circle inner"></div>
-        </div>
-        <div class="legend stack">
-          <span class="earned">Earned</span>
-          <span class="remaining">Remaining</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Attendance</h3>
-        <div id="attendanceCircle" class="circle single"></div>
-        <div class="legend stack">
-          <span class="sub1">Subject 1</span>
-          <span class="sub2">Subject 2</span>
-          <span class="sub3">Subject 3</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3>Learning Hours</h3>
-        <div id="learningCircle" class="circle single"></div>
-        <div class="legend stack">
-          <span class="sub1">Subject 1</span>
-          <span class="sub2">Subject 2</span>
-          <span class="sub3">Subject 3</span>
-        </div>
-      </div>
-    </div>
-
   </div>
 
   <script src="script.js"></script>
