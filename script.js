@@ -198,6 +198,45 @@
     });
   }
 
+  // ----- Course registration -----
+  const courseRegister = document.getElementById("courseRegister");
+  if (courseRegister) {
+    const available = [
+      { code: "CSF4010", name: "Blockchain Technology", type: "Elective", credits: 3 },
+      { code: "CSF4021", name: "Edge & IoT Systems", type: "Specialization", credits: 3 },
+      { code: "CSF4033", name: "Natural Language Processing", type: "Elective", credits: 3 },
+      { code: "CSF4044", name: "DevOps & Site Reliability", type: "Elective", credits: 2 },
+      { code: "HSF2001", name: "Technical Communication", type: "Open elective", credits: 2 }
+    ];
+    const selected = new Set();
+    const out = document.getElementById("selCredits");
+    const submit = document.getElementById("regSubmit");
+
+    const refresh = () => {
+      let total = 0;
+      selected.forEach((code) => { total += available.find((a) => a.code === code).credits; });
+      out.textContent = total;
+      submit.disabled = selected.size === 0;
+    };
+
+    available.forEach((c) => {
+      const row = document.createElement("div");
+      row.className = "reg-item";
+      row.innerHTML =
+        `<div class="reg-info"><div class="reg-name">${c.name}</div><div class="reg-sub">${c.code} · ${c.type}</div></div>` +
+        `<span class="reg-credits">${c.credits} credits</span>` +
+        `<button class="reg-add" type="button">Add</button>`;
+      const btn = row.querySelector(".reg-add");
+      btn.addEventListener("click", () => {
+        if (selected.has(c.code)) { selected.delete(c.code); btn.classList.remove("is-added"); btn.textContent = "Add"; }
+        else { selected.add(c.code); btn.classList.add("is-added"); btn.textContent = "Added"; }
+        refresh();
+      });
+      courseRegister.appendChild(row);
+    });
+    refresh();
+  }
+
   // ----- Magic-bento glow: tiles track the cursor -----
   document.querySelectorAll(".tile").forEach((tile) => {
     tile.addEventListener("pointermove", (e) => {
