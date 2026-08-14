@@ -1,16 +1,11 @@
-// UPES Portal — dashboard skeleton interactivity
+// UPES Portal — shared front-end interactivity
 (function () {
   "use strict";
 
-  // ----- Sidebar active state (client-side nav placeholder) -----
-  const navItems = document.querySelectorAll(".nav-item[data-page]");
-  navItems.forEach((item) => {
-    item.addEventListener("click", (e) => {
+  // ----- Placeholder links (#) shouldn't jump to top -----
+  document.querySelectorAll('.nav-item[href="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
       e.preventDefault();
-      navItems.forEach((n) => n.classList.remove("is-active"));
-      item.classList.add("is-active");
-      // Later: swap the #content view based on item.dataset.page
-      console.log("navigate ->", item.dataset.page);
       closeSidebarOnMobile();
     });
   });
@@ -22,7 +17,7 @@
     menuToggle.addEventListener("click", () => sidebar.classList.toggle("is-open"));
   }
   function closeSidebarOnMobile() {
-    if (window.matchMedia("(max-width: 640px)").matches) {
+    if (sidebar && window.matchMedia("(max-width: 640px)").matches) {
       sidebar.classList.remove("is-open");
     }
   }
@@ -39,20 +34,179 @@
     });
   }
 
-  // ----- Magic-bento glow: each tile tracks the cursor -----
-  // Sets --mx / --my (in %) on the hovered tile so the CSS radial glow follows.
-  const tiles = document.querySelectorAll(".tile");
-  tiles.forEach((tile) => {
-    tile.addEventListener("pointermove", (e) => {
-      const r = tile.getBoundingClientRect();
-      const mx = ((e.clientX - r.left) / r.width) * 100;
-      const my = ((e.clientY - r.top) / r.height) * 100;
-      tile.style.setProperty("--mx", mx.toFixed(1) + "%");
-      tile.style.setProperty("--my", my.toFixed(1) + "%");
+  // ----- Tabs (Profile, and any future tabbed view) -----
+  const tabs = document.querySelectorAll(".tab[data-tab]");
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const name = tab.dataset.tab;
+      tabs.forEach((t) => t.classList.remove("is-active"));
+      tab.classList.add("is-active");
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("is-active", panel.dataset.panel === name);
+      });
     });
   });
 
-  // Respect reduced-motion: disable hover lift transform
+  // ----- Time table builder -----
+  const ttGrid = document.getElementById("ttGrid");
+  if (ttGrid) {
+    const el = (t, c) => { const e = document.createElement(t); if (c) e.className = c; return e; };
+    const pad = (n) => String(n).padStart(2, "0");
+    const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const COLOR = { classroom: cssVar("--c-blue"), hybrid: cssVar("--c-teal"), virtual: cssVar("--c-pink"), exam: cssVar("--warning") };
+
+    const days = [
+      { name: "Mon", date: 20 }, { name: "Tue", date: 21 }, { name: "Wed", date: 22 },
+      { name: "Thu", date: 23, today: true }, { name: "Fri", date: 24 }, { name: "Sat", date: 25 }
+    ];
+    const hours = [9, 10, 11, 12, 13, 14, 15, 16];
+    const events = [
+      { day: 0, start: 9, span: 1, title: "DBMS", room: "Room 3-110", type: "classroom" },
+      { day: 0, start: 11, span: 1, title: "DAA", room: "Room 4-201", type: "classroom" },
+      { day: 0, start: 14, span: 1, title: "Cloud Computing", room: "Virtual", type: "virtual" },
+      { day: 1, start: 10, span: 1, title: "Info & Cyber Security", room: "Room 4-201", type: "classroom" },
+      { day: 1, start: 13, span: 2, title: "SE Lab", room: "Lab 7", type: "hybrid" },
+      { day: 2, start: 9, span: 1, title: "DAA", room: "Room 4-201", type: "classroom" },
+      { day: 2, start: 11, span: 1, title: "DBMS", room: "Room 3-110", type: "classroom" },
+      { day: 2, start: 14, span: 1, title: "Info & Cyber Security", room: "Room 4-201", type: "classroom" },
+      { day: 3, start: 9, span: 1, title: "Info & Cyber Security", room: "Room 4-201", type: "classroom" },
+      { day: 3, start: 11, span: 1, title: "SE Lab", room: "Lab 7", type: "hybrid" },
+      { day: 3, start: 14, span: 1, title: "Cloud Computing", room: "Virtual", type: "virtual" },
+      { day: 4, start: 10, span: 2, title: "DAA", room: "Room 4-201", type: "classroom" },
+      { day: 4, start: 14, span: 2, title: "Mid-term Exam", room: "Hall B", type: "exam" },
+      { day: 5, start: 9, span: 1, title: "DBMS", room: "Room 3-110", type: "classroom" }
+    ];
+
+    const frag = document.createDocumentFragment();
+    frag.appendChild(el("div", "tt-corner"));
+    days.forEach((d) => {
+      const h = el("div", "tt-dayhead" + (d.today ? " today" : ""));
+      h.innerHTML = `<span class="dname">${d.name}</span><span class="ddate">${d.date}</span>`;
+      frag.appendChild(h);
+    });
+    hours.forEach((hr, i) => {
+      const t = el("div", "tt-time");
+      t.textContent = pad(hr) + ":00";
+      t.style.gridColumn = "1"; t.style.gridRow = String(i + 2);
+      frag.appendChild(t);
+      days.forEach((_, di) => {
+        const s = el("div", "tt-slot");
+        s.style.gridColumn = String(di + 2); s.style.gridRow = String(i + 2);
+        frag.appendChild(s);
+      });
+    });
+    events.forEach((ev) => {
+      const b = el("div", "tt-event");
+      b.style.gridColumn = String(ev.day + 2);
+      b.style.gridRow = `${ev.start - 9 + 2} / span ${ev.span}`;
+      b.style.setProperty("--ev", COLOR[ev.type]);
+      b.innerHTML = `<div class="tt-ev-title">${ev.title}</div><div class="tt-ev-room">${ev.room}</div>`;
+      frag.appendChild(b);
+    });
+    ttGrid.appendChild(frag);
+
+    const agenda = document.getElementById("ttAgenda");
+    days.forEach((d, di) => {
+      const evs = events.filter((e) => e.day === di).sort((a, b) => a.start - b.start);
+      if (!evs.length) return;
+      const g = el("div", "tt-day-group");
+      g.innerHTML = `<h3>${d.name} ${d.date} Jul</h3>`;
+      evs.forEach((ev) => {
+        const r = el("div", "tt-arow");
+        r.innerHTML =
+          `<span class="abar" style="--ev:${COLOR[ev.type]}"></span>` +
+          `<span class="atime">${pad(ev.start)}:00 – ${pad(ev.start + ev.span)}:00</span>` +
+          `<span><div class="tt-ev-title">${ev.title}</div><div class="tt-ev-room">${ev.room}</div></span>`;
+        g.appendChild(r);
+      });
+      agenda.appendChild(g);
+    });
+
+    const views = document.getElementById("ttViews");
+    views.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-view]");
+      if (!btn) return;
+      views.querySelectorAll("button").forEach((b) => b.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const week = btn.dataset.view === "week";
+      ttGrid.hidden = !week;
+      agenda.hidden = week;
+    });
+  }
+
+  // ----- Attendance builder -----
+  const attSubjects = document.getElementById("attSubjects");
+  if (attSubjects) {
+    const REQ = 75;
+    const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+    const subjects = [
+      { code: "CSF3040", name: "Information & Cyber Security", attended: 26, total: 30 },
+      { code: "CSF3035", name: "Software Engineering", attended: 28, total: 31 },
+      { code: "CSF3025", name: "Cloud Computing", attended: 14, total: 24 },
+      { code: "CSF3012", name: "Design & Analysis of Algorithms", attended: 29, total: 31 },
+      { code: "CSF3050", name: "Database Management Systems", attended: 22, total: 29 }
+    ];
+    let sumA = 0, sumT = 0;
+    subjects.forEach((s) => { sumA += s.attended; sumT += s.total; });
+
+    subjects.forEach((s) => {
+      const pct = Math.round((s.attended / s.total) * 100);
+      let cls, label, color;
+      if (pct >= REQ) { cls = "ok"; label = "Safe"; color = cssVar("--success"); }
+      else if (pct >= 65) { cls = "warn"; label = "At risk"; color = cssVar("--warning"); }
+      else { cls = "bad"; label = "Critical"; color = cssVar("--danger"); }
+      let hint;
+      if (pct >= REQ) {
+        const canMiss = Math.floor(s.attended / (REQ / 100) - s.total);
+        hint = canMiss > 0 ? `Can skip ${canMiss}` : "On the edge";
+      } else {
+        const need = Math.ceil((REQ / 100 * s.total - s.attended) / (1 - REQ / 100));
+        hint = `Attend ${need} more`;
+      }
+      const row = document.createElement("div");
+      row.className = "subj";
+      row.innerHTML =
+        `<div class="subj-info"><div class="subj-name">${s.name}</div><div class="subj-code">${s.code}</div></div>` +
+        `<div class="subj-bar"><div class="track"><div class="fill" style="width:${pct}%;background:${color}"></div></div></div>` +
+        `<div class="subj-num"><span class="subj-pct">${pct}%</span><span class="subj-cnt">${s.attended}/${s.total}</span></div>` +
+        `<div class="subj-tag"><span class="pill pill--${cls}">${label}</span><span class="hint">${hint}</span></div>`;
+      attSubjects.appendChild(row);
+    });
+
+    const overall = Math.round((sumA / sumT) * 100);
+    const setText = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    setText("attOverall", overall + "%");
+    setText("attAttended", String(sumA));
+    setText("attMissed", String(sumT - sumA));
+
+    const recent = [
+      { date: "23 Jul", subj: "Information & Cyber Security", present: true },
+      { date: "23 Jul", subj: "Software Engineering Lab", present: true },
+      { date: "22 Jul", subj: "Cloud Computing", present: false },
+      { date: "22 Jul", subj: "Design & Analysis of Algorithms", present: true },
+      { date: "21 Jul", subj: "Database Management Systems", present: true },
+      { date: "21 Jul", subj: "Cloud Computing", present: false }
+    ];
+    const rc = document.getElementById("attRecent");
+    recent.forEach((r) => {
+      const row = document.createElement("div");
+      row.className = "att-row";
+      row.innerHTML =
+        `<span class="att-date">${r.date}</span><span class="att-subj">${r.subj}</span>` +
+        `<span class="status-chip status-chip--${r.present ? "present" : "absent"}">${r.present ? "Present" : "Absent"}</span>`;
+      rc.appendChild(row);
+    });
+  }
+
+  // ----- Magic-bento glow: tiles track the cursor -----
+  document.querySelectorAll(".tile").forEach((tile) => {
+    tile.addEventListener("pointermove", (e) => {
+      const r = tile.getBoundingClientRect();
+      tile.style.setProperty("--mx", (((e.clientX - r.left) / r.width) * 100).toFixed(1) + "%");
+      tile.style.setProperty("--my", (((e.clientY - r.top) / r.height) * 100).toFixed(1) + "%");
+    });
+  });
+
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     document.querySelectorAll(".tile").forEach((t) => (t.style.transition = "none"));
   }

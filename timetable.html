@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Time table</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item is-active"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Time table</h1><p class="muted">Your weekly academic schedule</p></div>
+
+        <div class="tile">
+          <div class="tt-toolbar">
+            <div class="tt-left">
+              <div class="tt-nav">
+                <button class="icon-btn" id="ttPrev" aria-label="Previous week"><i class="ti ti-chevron-left"></i></button>
+                <button class="btn" id="ttToday">Today</button>
+                <button class="icon-btn" id="ttNext" aria-label="Next week"><i class="ti ti-chevron-right"></i></button>
+              </div>
+              <span class="tt-range" id="ttRange">20 – 25 Jul 2026</span>
+            </div>
+            <div class="tt-right">
+              <div class="seg" id="ttViews">
+                <button data-view="week" class="is-active">Week</button>
+                <button data-view="agenda">Agenda</button>
+              </div>
+              <button class="btn"><i class="ti ti-download"></i> Export PDF</button>
+            </div>
+          </div>
+
+          <div class="tt-grid" id="ttGrid"></div>
+          <div class="tt-agenda" id="ttAgenda" hidden></div>
+
+          <div class="tt-legend">
+            <span><i class="dot" style="--d:var(--c-blue)"></i>Classroom</span>
+            <span><i class="dot" style="--d:var(--c-teal)"></i>Hybrid</span>
+            <span><i class="dot" style="--d:var(--c-pink)"></i>Virtual</span>
+            <span><i class="dot" style="--d:var(--warning)"></i>Exam</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

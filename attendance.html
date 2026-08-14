@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item is-active"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Attendance</h1><p class="muted">Your attendance across subjects · 75% required</p></div>
+
+        <!-- Filter -->
+        <div class="tile">
+          <div class="filter-row">
+            <div class="field"><label>Term</label><select class="select"><option>Semester 7</option><option>Semester 6</option></select></div>
+            <div class="field"><label>Course</label><select class="select"><option>All courses</option></select></div>
+            <div class="field"><label>From</label><input class="input" type="date" value="2026-01-15" /></div>
+            <div class="field"><label>To</label><input class="input" type="date" value="2026-07-23" /></div>
+            <div class="field"><label>&nbsp;</label><button class="btn btn--primary" style="width:auto"><i class="ti ti-search"></i> Search</button></div>
+          </div>
+        </div>
+
+        <!-- Summary -->
+        <div class="metrics metrics--4">
+          <div class="tile tile--metric"><span class="metric-label">Overall attendance</span><span class="metric-value" id="attOverall">—</span></div>
+          <div class="tile tile--metric"><span class="metric-label">Classes attended</span><span class="metric-value" id="attAttended">—</span></div>
+          <div class="tile tile--metric"><span class="metric-label">Classes missed</span><span class="metric-value" id="attMissed">—</span></div>
+          <div class="tile tile--metric"><span class="metric-label">Requirement</span><span class="metric-value">75%</span></div>
+        </div>
+
+        <!-- Subject-wise -->
+        <div class="tile">
+          <div class="tile-head"><h2>Subject-wise breakdown</h2><span class="link">Export</span></div>
+          <div class="subj-list" id="attSubjects"></div>
+        </div>
+
+        <!-- Recent -->
+        <div class="tile">
+          <h2>Recent sessions</h2>
+          <div class="att-recent" id="attRecent"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

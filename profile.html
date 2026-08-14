@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item is-active"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Profile</h1><p class="muted">Your personal, contact, and academic details</p></div>
+
+        <!-- Header card -->
+        <div class="tile profile-header">
+          <div class="pf-avatar">VR</div>
+          <div class="pf-id">
+            <div class="pf-name">Vishwas Rohilla <span class="chip-verified"><i class="ti ti-rosette-discount-check"></i> Verified</span></div>
+            <div class="pf-sub">SAP ID 590029366 · Registration 122558738</div>
+            <div class="pf-meta">
+              <span class="pf-chip"><i class="ti ti-certificate"></i> B.Tech (Hons.) CSE</span>
+              <span class="pf-chip"><i class="ti ti-cpu"></i> Computer Science &amp; Engineering</span>
+              <span class="pf-chip"><i class="ti ti-calendar"></i> Semester 7</span>
+            </div>
+          </div>
+          <button class="btn"><i class="ti ti-edit"></i> Edit</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="personal" role="tab">Personal info</button>
+          <button class="tab" data-tab="academics" role="tab">Academics</button>
+        </div>
+
+        <!-- Personal info panel -->
+        <section class="tab-panel is-active" data-panel="personal">
+          <div class="tile">
+            <h2>Personal details</h2>
+            <div class="info-grid">
+              <div class="info-item"><span class="info-label">Title</span><span class="info-value">Mr</span></div>
+              <div class="info-item"><span class="info-label">Full name</span><span class="info-value">Vishwas Rohilla</span></div>
+              <div class="info-item"><span class="info-label">Name on certificate</span><span class="info-value">Vishwas Rohilla</span></div>
+              <div class="info-item"><span class="info-label">Gender</span><span class="info-value">Male</span></div>
+              <div class="info-item"><span class="info-label">Date of birth</span><span class="info-value">02 Dec 2002</span></div>
+              <div class="info-item"><span class="info-label">Blood group</span><span class="info-value">—</span></div>
+              <div class="info-item"><span class="info-label">Nationality</span><span class="info-value">Indian</span></div>
+              <div class="info-item"><span class="info-label">Aadhaar</span><span class="info-value">XXXX XXXX 1234</span></div>
+              <div class="info-item"><span class="info-label">PAN</span><span class="info-value">—</span></div>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h2>Contact</h2>
+            <div class="info-grid">
+              <div class="info-item"><span class="info-label">Mobile</span><span class="info-value">+91 99113 29149 <span class="chip-verified sm"><i class="ti ti-check"></i></span></span></div>
+              <div class="info-item"><span class="info-label">Alternate contact</span><span class="info-value">—</span></div>
+              <div class="info-item"><span class="info-label">Personal email</span><span class="info-value">vishwas.29366@stu.upes.ac.in</span></div>
+              <div class="info-item"><span class="info-label">Emergency contact</span><span class="info-value">—</span></div>
+              <div class="info-item"><span class="info-label">Application no.</span><span class="info-value">122558738</span></div>
+              <div class="info-item"><span class="info-label">Admission date</span><span class="info-value">20 Aug 2025</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="tile">
+              <h2>Current address</h2>
+              <div class="addr">113/1-7, Veerbhadra enclave<br />Dehradun, Uttarakhand 248002<br />India</div>
+            </div>
+            <div class="tile">
+              <h2>Permanent address</h2>
+              <div class="addr">113/1-7, Veerbhadra enclave<br />Dehradun, Uttarakhand 248002<br />India</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Academics panel -->
+        <section class="tab-panel" data-panel="academics">
+          <div class="metrics metrics--4">
+            <div class="tile tile--metric"><span class="metric-label">CGPA</span><span class="metric-value">8.4</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Credits earned</span><span class="metric-value">142<span class="metric-sub">/200</span></span></div>
+            <div class="tile tile--metric"><span class="metric-label">Credits in progress</span><span class="metric-value">22</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Academic year</span><span class="metric-value" style="font-size:18px">2026–27</span></div>
+          </div>
+
+          <div class="tile">
+            <div class="tile-head">
+              <h2>Termwise result</h2>
+              <select class="select" aria-label="Select term">
+                <option>Semester 6</option><option>Semester 5</option><option>Semester 4</option>
+              </select>
+            </div>
+            <table class="grades">
+              <thead><tr><th>Code</th><th>Course</th><th>Credits</th><th>Grade points</th><th>Grade</th></tr></thead>
+              <tbody>
+                <tr><td>CSF3012</td><td>Compiler Design</td><td>4</td><td>36</td><td><span class="grade">A</span></td></tr>
+                <tr><td>CSF3015</td><td>Statistics and Data Analysis</td><td>3</td><td>30</td><td><span class="grade">A+</span></td></tr>
+                <tr><td>CSF3020</td><td>Advance Communication II</td><td>2</td><td>16</td><td><span class="grade">B+</span></td></tr>
+                <tr><td>CSF3025</td><td>Cloud Computing</td><td>4</td><td>36</td><td><span class="grade">A</span></td></tr>
+              </tbody>
+            </table>
+            <div class="grades-foot"><span>SGPA <b>8.6</b></span><span>CGPA <b>8.4</b></span></div>
+          </div>
+
+          <div class="tile">
+            <h2>Specialization progress</h2>
+            <div class="progress-row"><div class="progress-lbl"><span>Internet of Things (IoT)</span><span>60%</span></div><div class="progress-track"><div class="progress-fill progress-fill--teal" style="width:60%"></div></div></div>
+            <div class="progress-row"><div class="progress-lbl"><span>Core credits</span><span>71%</span></div><div class="progress-track"><div class="progress-fill" style="width:71%"></div></div></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
