@@ -383,3 +383,15 @@ h2 { font-size: 14px; font-weight: 600; }
 .reg-total { font-size: 14px; color: var(--text-secondary); }
 .reg-total b { color: var(--text); font-weight: 600; }
 .btn[disabled] { opacity: .5; cursor: not-allowed; }
+
+/* ===== Exams ===== */
+.banner { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; }
+.banner--info { background: var(--accent-weak); color: var(--accent-text); }
+.banner > i { font-size: 20px; }
+.banner-body { flex: 1; }
+.banner-title { font-size: 14px; font-weight: 500; }
+.banner-sub { font-size: 12.5px; color: var(--accent-text); }
+.status-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 20px; background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success); white-space: nowrap; }
+.ticket-meta { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+.ticket-note { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12.5px; color: var(--text-secondary); }
+.ticket-note i { font-size: 16px; color: var(--accent-text); }

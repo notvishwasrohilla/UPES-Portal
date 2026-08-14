@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Exams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="courses.html" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="exams.html" class="nav-item is-active"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Exams</h1><p class="muted">Registration, hall tickets, and transcripts</p></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="registration" role="tab">Registration</button>
+          <button class="tab" data-tab="hallticket" role="tab">Hall ticket</button>
+          <button class="tab" data-tab="transcript" role="tab">Transcript</button>
+        </div>
+
+        <!-- Registration -->
+        <section class="tab-panel is-active" data-panel="registration">
+          <div class="banner banner--info">
+            <i class="ti ti-calendar-event"></i>
+            <div class="banner-body">
+              <div class="banner-title">Even-semester end-term examinations</div>
+              <div class="banner-sub">Registration 09–14 Sep 2026 · Exams begin 22 Sep 2026</div>
+            </div>
+            <span class="status-badge">Open</span>
+          </div>
+
+          <div class="tile">
+            <div class="tile-head"><h2>Exam registration</h2><span class="muted" style="font-size:12px">Enrolled courses are included automatically</span></div>
+            <table class="grades">
+              <thead><tr><th>Code</th><th>Course</th><th>Exam date</th><th>Fee</th></tr></thead>
+              <tbody>
+                <tr><td>CSF3040</td><td>Information &amp; Cyber Security</td><td>22 Sep 2026</td><td>₹300</td></tr>
+                <tr><td>CSF3035</td><td>Software Engineering</td><td>24 Sep 2026</td><td>₹300</td></tr>
+                <tr><td>CSF3012</td><td>Design &amp; Analysis of Algorithms</td><td>26 Sep 2026</td><td>₹300</td></tr>
+                <tr><td>CSF3025</td><td>Cloud Computing</td><td>29 Sep 2026</td><td>₹300</td></tr>
+                <tr><td>CSF3050</td><td>Database Management Systems</td><td>01 Oct 2026</td><td>₹300</td></tr>
+              </tbody>
+            </table>
+            <div class="reg-foot"><span class="reg-total">Total fee: <b>₹1,500</b></span><button class="btn btn--primary" style="width:auto">Confirm registration</button></div>
+          </div>
+        </section>
+
+        <!-- Hall ticket -->
+        <section class="tab-panel" data-panel="hallticket">
+          <div class="tile">
+            <div class="tile-head"><h2>Hall ticket · End-term Sep 2026</h2><button class="btn"><i class="ti ti-download"></i> Download</button></div>
+            <div class="ticket-meta">Vishwas Rohilla · SAP 590029366 · B.Tech (Hons.) CSE · Semester 7</div>
+            <table class="grades">
+              <thead><tr><th>Course</th><th>Date</th><th>Day</th><th>Time</th><th>Room / Seat</th></tr></thead>
+              <tbody>
+                <tr><td>Information &amp; Cyber Security</td><td>22 Sep</td><td>Tue</td><td>10:00–13:00</td><td>B-12 / A-045</td></tr>
+                <tr><td>Software Engineering</td><td>24 Sep</td><td>Thu</td><td>10:00–13:00</td><td>B-12 / A-045</td></tr>
+                <tr><td>Design &amp; Analysis of Algorithms</td><td>26 Sep</td><td>Sat</td><td>10:00–13:00</td><td>C-04 / A-045</td></tr>
+                <tr><td>Cloud Computing</td><td>29 Sep</td><td>Tue</td><td>14:00–17:00</td><td>C-04 / A-045</td></tr>
+                <tr><td>Database Management Systems</td><td>01 Oct</td><td>Thu</td><td>10:00–13:00</td><td>B-12 / A-045</td></tr>
+              </tbody>
+            </table>
+            <div class="ticket-note"><i class="ti ti-info-circle"></i> Carry a printed copy and your student ID to every exam.</div>
+          </div>
+        </section>
+
+        <!-- Transcript -->
+        <section class="tab-panel" data-panel="transcript">
+          <div class="tile">
+            <div class="tile-head">
+              <h2>Transcript</h2>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <select class="select"><option>Semester 6</option><option>Semester 5</option><option>Semester 4</option></select>
+                <select class="select"><option>Grade card</option><option>Consolidated</option></select>
+                <button class="btn"><i class="ti ti-download"></i> Download</button>
+              </div>
+            </div>
+            <table class="grades">
+              <thead><tr><th>Course</th><th>Grade</th><th>Grade point</th><th>Credit</th><th>Attempt</th></tr></thead>
+              <tbody>
+                <tr><td>Compiler Design</td><td><span class="grade">A</span></td><td>36</td><td>4</td><td>1</td></tr>
+                <tr><td>Statistics and Data Analysis</td><td><span class="grade">A+</span></td><td>30</td><td>3</td><td>1</td></tr>
+                <tr><td>Advance Communication II</td><td><span class="grade">B+</span></td><td>16</td><td>2</td><td>1</td></tr>
+                <tr><td>Cloud Computing</td><td><span class="grade">A</span></td><td>36</td><td>4</td><td>1</td></tr>
+              </tbody>
+            </table>
+            <div class="grades-foot"><span>SGPA <b>8.6</b></span><span>CGPA <b>8.4</b></span></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
