@@ -274,6 +274,47 @@
     refresh();
   }
 
+  // ----- Service requests -----
+  const reqBody = document.getElementById("reqBody");
+  if (reqBody) {
+    const requests = [
+      { id: "SR0000098450", date: "23 Jul 2026", cat: "Hostel › Maintenance", subject: "AC not working in room B-214", who: "Hostel Warden", status: "open" },
+      { id: "SR0000098233", date: "22 Jul 2026", cat: "IT Support › Portal", subject: "Unable to view timetable on portal", who: "IT Helpdesk", status: "progress" },
+      { id: "SR0000097612", date: "20 Jul 2026", cat: "Accounts › Fees", subject: "Fee receipt correction", who: "R. Kandpal", status: "resolved" },
+      { id: "SR0000096005", date: "15 Jul 2026", cat: "Library › Books", subject: "Book renewal request", who: "Library Desk", status: "closed" },
+      { id: "SR0000095088", date: "10 Jul 2026", cat: "COE Office › Examination › Supplementary", subject: "Clarification on DAA re-evaluation", who: "Vineet Nautiyal", status: "closed" },
+      { id: "SR0000094771", date: "08 Jul 2026", cat: "COE Office › Examination › Grades", subject: "Pending reply on grade dispute", who: "Vineet Nautiyal", status: "closed" },
+      { id: "SR0000093420", date: "02 Jul 2026", cat: "Registrar › Documents", subject: "Request for official graduation letter", who: "Amarjeet Singh", status: "closed" },
+      { id: "SR0000092011", date: "28 Jun 2026", cat: "Registrar › Certificates", subject: "Request for bonafide certificate", who: "Vandana Srivastava", status: "resolved" }
+    ];
+    const meta = {
+      open: { label: "Open", cls: "info" },
+      progress: { label: "In progress", cls: "warn" },
+      resolved: { label: "Resolved", cls: "ok" },
+      closed: { label: "Closed", cls: "muted" }
+    };
+    const counts = { open: 0, progress: 0, resolved: 0 };
+    requests.forEach((r) => {
+      if (counts[r.status] !== undefined) counts[r.status]++;
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td>${r.id}</td><td>${r.date}</td><td class="cat">${r.cat}</td><td>${r.subject}</td><td>${r.who}</td>` +
+        `<td><span class="pill pill--${meta[r.status].cls}">${meta[r.status].label}</span></td>`;
+      reqBody.appendChild(tr);
+    });
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set("reqOpen", counts.open);
+    set("reqProgress", counts.progress);
+    set("reqResolved", counts.resolved);
+    set("reqTotal", requests.length);
+
+    const form = document.getElementById("reqForm");
+    const newBtn = document.getElementById("reqNew");
+    const cancel = document.getElementById("reqCancel");
+    if (newBtn && form) newBtn.addEventListener("click", () => { form.hidden = !form.hidden; if (!form.hidden) form.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+    if (cancel && form) cancel.addEventListener("click", () => { form.hidden = true; });
+  }
+
   // ----- Magic-bento glow: tiles track the cursor -----
   document.querySelectorAll(".tile").forEach((tile) => {
     tile.addEventListener("pointermove", (e) => {

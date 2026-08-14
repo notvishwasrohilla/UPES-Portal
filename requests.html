@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Service Requests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="courses.html" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="exams.html" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="fees.html" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="requests.html" class="nav-item is-active"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Service requests</h1><p class="muted">Raise and track tickets with university departments</p></div>
+
+        <div class="metrics metrics--4">
+          <div class="tile tile--metric"><span class="metric-label">Open</span><span class="metric-value" id="reqOpen">—</span></div>
+          <div class="tile tile--metric"><span class="metric-label">In progress</span><span class="metric-value" id="reqProgress">—</span></div>
+          <div class="tile tile--metric"><span class="metric-label">Resolved</span><span class="metric-value" id="reqResolved">—</span></div>
+          <div class="tile tile--metric"><span class="metric-label">Total tickets</span><span class="metric-value" id="reqTotal">—</span></div>
+        </div>
+
+        <!-- New request form (hidden until New request clicked) -->
+        <div class="tile" id="reqForm" hidden>
+          <h2>New request</h2>
+          <div class="form-grid">
+            <div class="field"><label>Department / category</label>
+              <select class="select"><option>COE Office › Examination</option><option>Registrar › Documents</option><option>IT Support › Portal</option><option>Accounts › Fees</option><option>Hostel › Maintenance</option><option>Library</option></select>
+            </div>
+            <div class="field"><label>Priority</label><select class="select"><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+            <div class="field" style="grid-column:1 / -1"><label>Subject</label><input class="input" type="text" placeholder="Brief summary of your request" /></div>
+            <div class="field" style="grid-column:1 / -1"><label>Description</label><textarea class="textarea" placeholder="Describe your request in detail"></textarea></div>
+          </div>
+          <div class="form-actions">
+            <button class="btn" id="reqCancel">Cancel</button>
+            <button class="btn btn--primary" style="width:auto"><i class="ti ti-send"></i> Submit request</button>
+          </div>
+        </div>
+
+        <!-- Request list -->
+        <div class="tile">
+          <div class="req-toolbar">
+            <h2>Your requests</h2>
+            <div class="req-actions">
+              <button class="btn"><i class="ti ti-refresh"></i> Refresh</button>
+              <button class="btn btn--primary" style="width:auto" id="reqNew"><i class="ti ti-plus"></i> New request</button>
+            </div>
+          </div>
+          <div class="filter-row" style="margin-bottom:14px">
+            <div class="field"><label>Status</label><select class="select"><option>All</option><option>Open</option><option>In progress</option><option>Resolved</option><option>Closed</option></select></div>
+            <div class="field"><label>Category</label><select class="select"><option>All departments</option></select></div>
+            <div class="field"><label>Search</label><input class="input" type="text" placeholder="Ticket # or subject" /></div>
+          </div>
+          <table class="grades">
+            <thead><tr><th>Ticket</th><th>Date</th><th>Category</th><th>Subject</th><th>Assigned to</th><th>Status</th></tr></thead>
+            <tbody id="reqBody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
