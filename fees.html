@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Fees</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="courses.html" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="exams.html" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="fees.html" class="nav-item is-active"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Fees</h1><p class="muted">Payments, cart, history, scholarships, and documents</p></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="due" role="tab">Due payments</button>
+          <button class="tab" data-tab="cart" role="tab">Fee cart</button>
+          <button class="tab" data-tab="history" role="tab">History</button>
+          <button class="tab" data-tab="scholarship" role="tab">Scholarship</button>
+          <button class="tab" data-tab="documents" role="tab">Documents</button>
+        </div>
+
+        <!-- Due payments -->
+        <section class="tab-panel is-active" data-panel="due">
+          <div class="metrics metrics--4">
+            <div class="tile tile--metric tile--danger"><span class="metric-label danger">Account balance</span><span class="metric-value danger">₹2,76,500</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Paid in 2026</span><span class="metric-value">₹1,23,500</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Next due date</span><span class="metric-value" style="font-size:18px">10 Jul 2026</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Total fee</span><span class="metric-value">₹4,00,000</span></div>
+          </div>
+
+          <div class="tile">
+            <div class="tile-head"><h2>Fee schedule</h2><button class="btn btn--primary" style="width:auto"><i class="ti ti-credit-card"></i> Pay now</button></div>
+            <table class="grades">
+              <thead><tr><th>Description</th><th>Due date</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Semester 7 — tuition</td><td>10 Jul 2026</td><td>₹2,76,500</td><td><span class="pill pill--warn">Due</span></td></tr>
+                <tr><td>Semester 7 — installment 1</td><td>15 Jan 2026</td><td>₹1,20,000</td><td><span class="pill pill--ok">Paid</span></td></tr>
+                <tr><td>Examination &amp; misc.</td><td>10 Jul 2026</td><td>₹3,500</td><td><span class="pill pill--ok">Paid</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Fee cart -->
+        <section class="tab-panel" data-panel="cart">
+          <div class="tile">
+            <div class="tile-head"><h2>Optional &amp; miscellaneous fees</h2><span class="muted" style="font-size:12px">Add items and pay together</span></div>
+            <div id="feeCart"></div>
+            <div class="reg-foot">
+              <span class="reg-total">Cart total: <b>₹<span id="feeTotal">0</span></b></span>
+              <button class="btn btn--primary" id="feePay" style="width:auto" disabled><i class="ti ti-credit-card"></i> Proceed to pay</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- History -->
+        <section class="tab-panel" data-panel="history">
+          <div class="tile">
+            <div class="tile-head"><h2>Payment history</h2><span class="link">Export</span></div>
+            <table class="grades">
+              <thead><tr><th>Date</th><th>Description</th><th>Mode</th><th>Transaction ID</th><th>Amount</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>10 Jul 2026</td><td>Examination &amp; misc. fees</td><td>Net banking</td><td>TXN9021771</td><td>₹3,500</td><td><span class="pill pill--ok">Success</span></td></tr>
+                <tr><td>15 Jan 2026</td><td>Semester 7 — installment 1</td><td>UPI</td><td>TXN8842019</td><td>₹1,20,000</td><td><span class="pill pill--ok">Success</span></td></tr>
+                <tr><td>18 Jul 2025</td><td>Semester 6 — tuition</td><td>Net banking</td><td>TXN7719042</td><td>₹2,80,000</td><td><span class="pill pill--ok">Success</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Scholarship -->
+        <section class="tab-panel" data-panel="scholarship">
+          <div class="tile">
+            <div class="tile-head"><h2>Scholarships</h2><span class="pill pill--ok">1 active</span></div>
+            <div class="info-grid">
+              <div class="info-item"><span class="info-label">Scholarship</span><span class="info-value">Merit-cum-Means</span></div>
+              <div class="info-item"><span class="info-label">Benefit</span><span class="info-value">20% tuition waiver</span></div>
+              <div class="info-item"><span class="info-label">Amount (Sem 7)</span><span class="info-value">₹40,000</span></div>
+              <div class="info-item"><span class="info-label">Status</span><span class="info-value"><span class="pill pill--ok">Active</span></span></div>
+              <div class="info-item"><span class="info-label">Valid through</span><span class="info-value">Semester 8</span></div>
+              <div class="info-item"><span class="info-label">Applied on</span><span class="info-value">Sem 7 tuition</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Documents -->
+        <section class="tab-panel" data-panel="documents">
+          <div class="tile">
+            <h2>Invoices &amp; certificates</h2>
+            <div class="reg-item"><div class="reg-info"><div class="reg-name">Fee invoice · Semester 7</div><div class="reg-sub">PDF · 10 Jul 2026</div></div><button class="btn"><i class="ti ti-download"></i> Download</button></div>
+            <div class="reg-item"><div class="reg-info"><div class="reg-name">Fee invoice · Semester 6</div><div class="reg-sub">PDF · 18 Jul 2025</div></div><button class="btn"><i class="ti ti-download"></i> Download</button></div>
+            <div class="reg-item"><div class="reg-info"><div class="reg-name">Tax certificate · FY 2025–26</div><div class="reg-sub">PDF · Section 80 fee receipt</div></div><button class="btn"><i class="ti ti-download"></i> Download</button></div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

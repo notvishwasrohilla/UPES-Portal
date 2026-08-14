@@ -237,6 +237,43 @@
     refresh();
   }
 
+  // ----- Fee cart -----
+  const feeCart = document.getElementById("feeCart");
+  if (feeCart) {
+    const items = [
+      { code: "ID", name: "Duplicate ID card", note: "Replacement", amount: 500 },
+      { code: "TRANS", name: "Transportation fee", note: "Per semester", amount: 18000 },
+      { code: "HOSTEL", name: "Hostel late fee", note: "Penalty", amount: 1000 },
+      { code: "CONV", name: "Convocation fee", note: "One-time", amount: 2500 }
+    ];
+    const selected = new Set();
+    const totalOut = document.getElementById("feeTotal");
+    const payBtn = document.getElementById("feePay");
+    const fmt = (n) => n.toLocaleString("en-IN");
+    const refresh = () => {
+      let t = 0;
+      selected.forEach((c) => { t += items.find((i) => i.code === c).amount; });
+      totalOut.textContent = fmt(t);
+      payBtn.disabled = selected.size === 0;
+    };
+    items.forEach((it) => {
+      const row = document.createElement("div");
+      row.className = "reg-item";
+      row.innerHTML =
+        `<div class="reg-info"><div class="reg-name">${it.name}</div><div class="reg-sub">${it.note}</div></div>` +
+        `<span class="reg-credits">₹${fmt(it.amount)}</span>` +
+        `<button class="reg-add" type="button">Add</button>`;
+      const btn = row.querySelector(".reg-add");
+      btn.addEventListener("click", () => {
+        if (selected.has(it.code)) { selected.delete(it.code); btn.classList.remove("is-added"); btn.textContent = "Add"; }
+        else { selected.add(it.code); btn.classList.add("is-added"); btn.textContent = "Added"; }
+        refresh();
+      });
+      feeCart.appendChild(row);
+    });
+    refresh();
+  }
+
   // ----- Magic-bento glow: tiles track the cursor -----
   document.querySelectorAll(".tile").forEach((tile) => {
     tile.addEventListener("pointermove", (e) => {
