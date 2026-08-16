@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Hostel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="courses.html" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="exams.html" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="fees.html" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="requests.html" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="circulars.html" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="hostel.html" class="nav-item is-active"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Hostel</h1><p class="muted">Allocation, passes, notices, and requests</p></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="allocation" role="tab">Allocation</button>
+          <button class="tab" data-tab="passes" role="tab">Passes</button>
+          <button class="tab" data-tab="noticeboard" role="tab">Notice board</button>
+          <button class="tab" data-tab="request" role="tab">Request</button>
+        </div>
+
+        <!-- Allocation -->
+        <section class="tab-panel is-active" data-panel="allocation">
+          <div class="tile">
+            <div class="tile-head"><h2>Current allocation</h2><span class="pill pill--ok">Active</span></div>
+            <div class="info-grid">
+              <div class="info-item"><span class="info-label">Hostel</span><span class="info-value">Kandoli Boys Hostel</span></div>
+              <div class="info-item"><span class="info-label">Block</span><span class="info-value">B</span></div>
+              <div class="info-item"><span class="info-label">Room</span><span class="info-value">B-214</span></div>
+              <div class="info-item"><span class="info-label">Bed</span><span class="info-value">2</span></div>
+              <div class="info-item"><span class="info-label">Room type</span><span class="info-value">Double sharing · AC</span></div>
+              <div class="info-item"><span class="info-label">Warden</span><span class="info-value">Mr. R. Bisht</span></div>
+              <div class="info-item"><span class="info-label">Check-in date</span><span class="info-value">18 Aug 2025</span></div>
+              <div class="info-item"><span class="info-label">Fee status</span><span class="info-value"><span class="pill pill--ok">Paid</span></span></div>
+            </div>
+          </div>
+          <div class="tile">
+            <h2>Roommate</h2>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-user"></i></div>
+              <div class="notice-main"><div class="notice-title">Aarav Mehta</div><div class="notice-meta">SAP 590029401 · B.Tech CSE · Semester 7</div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Passes -->
+        <section class="tab-panel" data-panel="passes">
+          <div class="tile" id="passForm" hidden>
+            <h2>Apply for pass</h2>
+            <div class="form-grid">
+              <div class="field"><label>Pass type</label><select class="select"><option>Day-out</option><option>Leave</option></select></div>
+              <div class="field"><label>Reason</label><select class="select"><option>Family visit</option><option>Medical</option><option>Academic / project</option><option>Personal</option></select></div>
+              <div class="field"><label>From</label><input class="input" type="date" /></div>
+              <div class="field"><label>To</label><input class="input" type="date" /></div>
+              <div class="field" style="grid-column:1 / -1"><label>Details</label><textarea class="textarea" placeholder="Add any details for the warden"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn" data-toggle="passForm">Cancel</button>
+              <button class="btn btn--primary" style="width:auto"><i class="ti ti-send"></i> Submit pass</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <div class="req-toolbar">
+              <h2>Your passes</h2>
+              <button class="btn btn--primary" style="width:auto" data-toggle="passForm"><i class="ti ti-plus"></i> Apply for pass</button>
+            </div>
+            <table class="grades">
+              <thead><tr><th>Type</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th>Approved by</th></tr></thead>
+              <tbody>
+                <tr><td>Day-out</td><td>24 Jul · 09:00</td><td>24 Jul · 18:00</td><td>Project work off-campus</td><td><span class="pill pill--warn">Pending</span></td><td>—</td></tr>
+                <tr><td>Day-out</td><td>20 Jul · 10:00</td><td>20 Jul · 20:00</td><td>Family visit</td><td><span class="pill pill--ok">Approved</span></td><td>Mr. R. Bisht</td></tr>
+                <tr><td>Leave</td><td>12 Jul</td><td>15 Jul</td><td>Home · festival</td><td><span class="pill pill--ok">Approved</span></td><td>Mr. R. Bisht</td></tr>
+                <tr><td>Leave</td><td>28 Jun</td><td>30 Jun</td><td>Medical</td><td><span class="pill pill--bad">Rejected</span></td><td>Mr. R. Bisht</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Notice board -->
+        <section class="tab-panel" data-panel="noticeboard">
+          <div class="tile">
+            <div class="tile-head"><h2>Hostel notice board</h2><button class="btn"><i class="ti ti-refresh"></i> Refresh</button></div>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-tools-kitchen-2"></i></div>
+              <div class="notice-main"><div class="notice-title">Revised mess menu effective 25 Jul</div><div class="notice-meta">Hostel Office · 22 Jul 2026</div></div>
+              <div class="notice-act"><span class="link">View</span></div>
+            </div>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-droplet"></i></div>
+              <div class="notice-main"><div class="notice-title">Water supply maintenance · 24 Jul, 2–4 PM</div><div class="notice-meta">Maintenance · 21 Jul 2026</div></div>
+              <div class="notice-act"><span class="link">View</span></div>
+            </div>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-confetti"></i></div>
+              <div class="notice-main"><div class="notice-title">Hostel day celebration · register by 30 Jul</div><div class="notice-meta">Hostel Committee · 19 Jul 2026</div></div>
+              <div class="notice-act"><span class="link">View</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Request -->
+        <section class="tab-panel" data-panel="request">
+          <div class="banner banner--info">
+            <i class="ti ti-info-circle"></i>
+            <div class="banner-body">
+              <div class="banner-title">You have an active allocation</div>
+              <div class="banner-sub">Room B-214 · Kandoli Boys Hostel. Use this form to request a change or next-year renewal.</div>
+            </div>
+          </div>
+          <div class="tile">
+            <h2>Request hostel</h2>
+            <div class="form-grid">
+              <div class="field"><label>Hostel preference</label><select class="select"><option>Kandoli Boys Hostel</option><option>Bidholi Boys Hostel</option><option>No preference</option></select></div>
+              <div class="field"><label>Room type</label><select class="select"><option>Single · AC</option><option>Double sharing · AC</option><option>Triple sharing · Non-AC</option></select></div>
+              <div class="field"><label>Academic year</label><select class="select"><option>2026–27</option><option>2027–28</option></select></div>
+              <div class="field"><label>Request type</label><select class="select"><option>Room change</option><option>Renewal</option><option>New allocation</option></select></div>
+              <div class="field" style="grid-column:1 / -1"><label>Reason</label><textarea class="textarea" placeholder="Reason for your request"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" style="width:auto"><i class="ti ti-send"></i> Submit request</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

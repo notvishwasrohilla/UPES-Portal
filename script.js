@@ -315,6 +315,52 @@
     if (cancel && form) cancel.addEventListener("click", () => { form.hidden = true; });
   }
 
+  // ----- Circulars -----
+  const circReceived = document.getElementById("circReceived");
+  if (circReceived) {
+    const notices = [
+      { no: "UPES/CIRC/2026/214", subject: "Supplementary / improvement examination registration – September 2026", date: "20 Jul 2026", from: "COE Office", consent: "required", ack: false },
+      { no: "UPES/CIRC/2026/210", subject: "Revised academic calendar – even semester 2026", date: "12 Jul 2026", from: "Registrar", consent: "info" },
+      { no: "UPES/CIRC/2026/205", subject: "Anti-ragging affidavit submission", date: "05 Jul 2026", from: "Dean of Students", consent: "required", ack: true },
+      { no: "UPES/CIRC/2026/198", subject: "Library membership renewal for final-year students", date: "28 Jun 2026", from: "Library", consent: "info" },
+      { no: "UPES/CIRC/2026/190", subject: "Hostel vacation and mess closure notice", date: "20 Jun 2026", from: "Hostel Office", consent: "info" },
+      { no: "UPES/CIRC/2026/185", subject: "Placement drive – eligibility and registration", date: "15 Jun 2026", from: "Career Services", consent: "required", ack: false }
+    ];
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    const updateCounts = () => {
+      let a = 0, k = 0;
+      notices.forEach((n) => { if (n.consent === "required") { n.ack ? k++ : a++; } });
+      set("circTotal", notices.length); set("circAction", a); set("circAck", k);
+    };
+    notices.forEach((n) => {
+      const row = document.createElement("div");
+      row.className = "notice";
+      const act = n.consent === "required"
+        ? (n.ack ? `<span class="pill pill--ok">Acknowledged</span>` : `<button class="btn ack-btn" type="button">Acknowledge</button>`)
+        : `<span class="tag">Info</span>`;
+      row.innerHTML =
+        `<div class="notice-ic"><i class="ti ti-file-text"></i></div>` +
+        `<div class="notice-main"><div class="notice-title">${n.subject}</div><div class="notice-meta">${n.no} · ${n.date} · ${n.from}</div></div>` +
+        `<div class="notice-act">${act}<span class="link">View</span></div>`;
+      const btn = row.querySelector(".ack-btn");
+      if (btn) btn.addEventListener("click", () => {
+        n.ack = true;
+        row.querySelector(".notice-act").innerHTML = `<span class="pill pill--ok">Acknowledged</span><span class="link">View</span>`;
+        updateCounts();
+      });
+      circReceived.appendChild(row);
+    });
+    updateCounts();
+  }
+
+  // ----- Generic show/hide toggle ([data-toggle="elementId"]) -----
+  document.querySelectorAll("[data-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = document.getElementById(btn.dataset.toggle);
+      if (t) { t.hidden = !t.hidden; if (!t.hidden) t.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    });
+  });
+
   // ----- Magic-bento glow: tiles track the cursor -----
   document.querySelectorAll(".tile").forEach((tile) => {
     tile.addEventListener("pointermove", (e) => {

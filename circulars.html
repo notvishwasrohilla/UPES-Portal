@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Circulars</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="courses.html" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="exams.html" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="fees.html" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="requests.html" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="circulars.html" class="nav-item is-active"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="hostel.html" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="#" class="nav-item"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Circulars &amp; notices</h1><p class="muted">Announcements from departments · acknowledge where required</p></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="received" role="tab">Received</button>
+          <button class="tab" data-tab="submitted" role="tab">Submitted</button>
+        </div>
+
+        <!-- Received -->
+        <section class="tab-panel is-active" data-panel="received">
+          <div class="metrics metrics--3">
+            <div class="tile tile--metric"><span class="metric-label">Notices</span><span class="metric-value" id="circTotal">—</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Action needed</span><span class="metric-value" id="circAction">—</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Acknowledged</span><span class="metric-value" id="circAck">—</span></div>
+          </div>
+
+          <div class="tile">
+            <div class="tile-head"><h2>Received notices</h2><span class="link">Mark all read</span></div>
+            <div id="circReceived"></div>
+          </div>
+        </section>
+
+        <!-- Submitted -->
+        <section class="tab-panel" data-panel="submitted">
+          <div class="tile">
+            <h2>Consent submitted</h2>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-checks"></i></div>
+              <div class="notice-main"><div class="notice-title">Anti-ragging affidavit submission</div><div class="notice-meta">UPES/CIRC/2026/205 · Dean of Students</div></div>
+              <div class="notice-act"><span class="pill pill--ok">Consented 05 Jul 2026</span></div>
+            </div>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-checks"></i></div>
+              <div class="notice-main"><div class="notice-title">Data privacy &amp; IT acceptable-use policy</div><div class="notice-meta">UPES/CIRC/2026/171 · IT Services</div></div>
+              <div class="notice-act"><span class="pill pill--ok">Consented 12 Jun 2026</span></div>
+            </div>
+            <div class="notice">
+              <div class="notice-ic"><i class="ti ti-checks"></i></div>
+              <div class="notice-main"><div class="notice-title">Examination code of conduct</div><div class="notice-meta">UPES/CIRC/2026/160 · COE Office</div></div>
+              <div class="notice-act"><span class="pill pill--ok">Consented 02 Jun 2026</span></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
