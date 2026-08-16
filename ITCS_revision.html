@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+  @page { size: A4; margin: 12mm 10mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Helvetica Neue", Arial, sans-serif; color: #1a1a1a; margin: 0; font-size: 9px; line-height: 1.35; }
+  h1.title { text-align: center; font-size: 20px; margin: 0 0 2px; }
+  p.sub { text-align: center; font-size: 9px; color: #666; margin: 0 0 10px; }
+  .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; font-size: 8px; }
+  .legend span { padding: 2px 8px; border-radius: 10px; color: #fff; font-weight: 600; }
+  .unit { margin-bottom: 10px; break-inside: avoid; }
+  .unit-head { color: #fff; padding: 5px 10px; border-radius: 5px 5px 0 0; font-weight: 700; font-size: 12px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 5px; padding: 6px; border: 1.5px solid; border-top: none; border-radius: 0 0 5px 5px; }
+  .card { width: calc(33.33% - 4px); border: 1px solid #e2e2e2; border-left-width: 4px; border-radius: 4px; padding: 5px 6px; background: #fff; break-inside: avoid; }
+  .card .n { font-weight: 700; font-size: 9px; display: block; margin-bottom: 1px; }
+  .card .note { font-size: 8px; color: #333; }
+
+  /* Unit palettes */
+  .u1 .unit-head { background: #1f6feb; } .u1 .grid { border-color: #1f6feb; } .u1 .card { border-left-color: #1f6feb; } .u1 .n { color: #1f6feb; } .lg1 { background: #1f6feb; }
+  .u2 .unit-head { background: #c62828; } .u2 .grid { border-color: #c62828; } .u2 .card { border-left-color: #c62828; } .u2 .n { color: #c62828; } .lg2 { background: #c62828; }
+  .u3 .unit-head { background: #2e7d32; } .u3 .grid { border-color: #2e7d32; } .u3 .card { border-left-color: #2e7d32; } .u3 .n { color: #2e7d32; } .lg3 { background: #2e7d32; }
+  .u4 .unit-head { background: #6a1b9a; } .u4 .grid { border-color: #6a1b9a; } .u4 .card { border-left-color: #6a1b9a; } .u4 .n { color: #6a1b9a; } .lg4 { background: #6a1b9a; }
+  .u5 .unit-head { background: #e65100; } .u5 .grid { border-color: #e65100; } .u5 .card { border-left-color: #e65100; } .u5 .n { color: #e65100; } .lg5 { background: #e65100; }
+</style>
+</head>
+<body>
+
+<h1 class="title">ITCS &mdash; Information Technology &amp; Cyber Security</h1>
+<p class="sub">Revision map &middot; CSSF2015P &middot; every topic + its memory-jog note &middot; colour-coded by unit</p>
+
+<div class="legend">
+  <span class="lg1">Unit 1 &middot; InfoSec Fundamentals</span>
+  <span class="lg2">Unit 2 &middot; Cyber Crimes</span>
+  <span class="lg3">Unit 3 &middot; Planning, Audit &amp; Compliance</span>
+  <span class="lg4">Unit 4 &middot; Network Security &amp; Privacy</span>
+  <span class="lg5">Unit 5 &middot; Physical Security</span>
+</div>
+
+<!-- UNIT 1 -->
+<div class="unit u1">
+  <div class="unit-head">UNIT 1 &mdash; Overview &amp; Fundamentals of Information Security</div>
+  <div class="grid">
+    <div class="card"><span class="n">1. Intro to Information Security</span><span class="note">Protecting information in ANY form from unauthorized access/use/disclosure/change/destruction. Core model = <b>CIA triad</b> (Confidentiality, Integrity, Availability). InfoSec &sup; cybersecurity; data-focused, not just computers.</span></div>
+    <div class="card"><span class="n">2. InfoSec Principles</span><span class="note">Design rules to achieve CIA: Least Privilege, Defense in Depth, Fail-Safe Defaults, Separation of Duties, Economy of Mechanism, Complete Mediation, Open Design (Kerckhoffs), Least Common Mechanism, Psychological Acceptability. (Saltzer &amp; Schroeder.)</span></div>
+    <div class="card"><span class="n">3. Threats &amp; Vulnerabilities</span><span class="note">Vulnerability = internal weakness; Threat = danger that exploits it. Categories: intentional/unintentional/natural; internal/external. Zero-day, attack surface. You control vulnerabilities, not threats.</span></div>
+    <div class="card"><span class="n">4. Risk Management</span><span class="note">Risk = Likelihood &times; Impact. Cycle: Identify &rarr; Assess (qualitative / quantitative: <b>SLE&times;ARO=ALE</b>) &rarr; Prioritize &rarr; Treat (<b>Avoid/Mitigate/Transfer/Accept</b>) &rarr; Monitor. Residual risk, risk appetite.</span></div>
+    <div class="card"><span class="n">5. Security Policies &amp; Procedures</span><span class="note">Hierarchy: <b>Policy (why/what) &rarr; Standard (mandatory) &rarr; Guideline (optional) &rarr; Procedure (how)</b>. Types: AUP, access, password, data-classification, IR. Must be enforceable, clear, reviewed.</span></div>
+    <div class="card"><span class="n">6. Security Controls &amp; Technologies</span><span class="note">By function: Preventive / Detective / Corrective / Deterrent / Recovery / Compensating. By nature: Administrative / Technical / Physical. Tech: firewall, IDS/IPS, AV, encryption, SIEM, MFA.</span></div>
+    <div class="card"><span class="n">7. Security Incident Response</span><span class="note">NIST lifecycle: <b>Preparation &rarr; Detection &amp; Analysis &rarr; Containment &rarr; Eradication &rarr; Recovery &rarr; Lessons Learned</b> (a cycle). Team = CSIRT. Chain of custody, playbooks.</span></div>
+    <div class="card"><span class="n">8. Legal &amp; Ethical Considerations</span><span class="note">Laws governing InfoSec (IT Act 2000), authorization = legal line for hacking, privacy obligations, professional ethics, compliance duties, liability for negligence.</span></div>
+    <div class="card"><span class="n">9. Emerging Trends</span><span class="note">AI/ML in defense &amp; attack, Zero Trust, cloud &amp; IoT security, ransomware/RaaS evolution, supply-chain attacks, post-quantum cryptography concerns.</span></div>
+  </div>
+</div>
+
+<!-- UNIT 2 -->
+<div class="unit u2">
+  <div class="unit-head">UNIT 2 &mdash; Types of Cyber Crimes</div>
+  <div class="grid">
+    <div class="card"><span class="n">1. Intro to Cyber Crimes</span><span class="note">Computer as <b>target / tool / incidental</b>. Unique traits: borderless, anonymous, automated, fast, low-cost/high-reward. Actors: script kiddies&rarr;hacktivists&rarr;organized&rarr;insiders&rarr;nation-states. Hats: black/white/grey.</span></div>
+    <div class="card"><span class="n">2. Hacking &amp; Unauthorized Access</span><span class="note">Unauthorized access by exploiting weakness. Lifecycle: <b>Recon &rarr; Scan &rarr; Exploit &rarr; Maintain &rarr; Cover tracks</b>. Password attacks, SQLi, privilege escalation. Authorization = the legal line.</span></div>
+    <div class="card"><span class="n">3. Malware Attacks</span><span class="note">Virus (host+human), Worm (self-spread, no host), Trojan (disguised, you run it), Ransomware (availability), Spyware/keylogger (confidentiality), Rootkit (stealth), Botnet (C2 zombies), Logic bomb, Fileless.</span></div>
+    <div class="card"><span class="n">4. Identity Theft &amp; Fraud</span><span class="note">Theft = stealing PII; Fraud = using it. Methods: phishing, spyware, breaches, skimming, pharming. Types: financial, medical, criminal, synthetic, child.</span></div>
+    <div class="card"><span class="n">5. Data Breaches &amp; Leakage</span><span class="note">Breach = malicious unauthorized access; Leakage = accidental exposure (misconfig). Confidentiality failure. Lifecycle: infiltrate&rarr;lateral move&rarr;exfiltrate&rarr;monetize. Defense: DLP, encryption, segmentation.</span></div>
+    <div class="card"><span class="n">6. Online Harassment &amp; Cyberbullying</span><span class="note">Computer as tool vs a person. Traits: persistence, permanence, reach, anonymity. Forms: cyberstalking, doxxing, trolling, impersonation, revenge porn. IT Act 66E / 67.</span></div>
+    <div class="card"><span class="n">7. Financial Cyber Crimes</span><span class="note">For money. Banking/card fraud, BEC, UPI scams, crypto fraud, ransomware extortion, money laundering (mules). Chain: harvest&rarr;access&rarr;transfer&rarr;launder. Heavy social engineering (no OTP sharing).</span></div>
+    <div class="card"><span class="n">8. Cyber Terrorism &amp; Laws</span><span class="note">Attacks for political/ideological terror; targets critical infra (SCADA/ICS), cyber-physical harm (Stuxnet). IT Act <b>Sec 66F</b> (up to life), Sec 70 (protected systems), NCIIPC.</span></div>
+    <div class="card"><span class="n">9. Cyber Laws &amp; Intl Cooperation</span><span class="note">Jurisdiction problem (borderless). IT Act 2000 (43, 66, 66C/D/E/F, 67, 69, 70), DPDP 2023, CERT-In, NCIIPC. Intl: Budapest Convention (India NOT signatory), GDPR, INTERPOL, MLATs.</span></div>
+  </div>
+</div>
+
+<!-- UNIT 3 -->
+<div class="unit u3">
+  <div class="unit-head">UNIT 3 &mdash; IT Security Planning, Audit &amp; Compliance</div>
+  <div class="grid">
+    <div class="card"><span class="n">1. Intro to IT Security Planning</span><span class="note">Structured, risk-driven, business-aligned protection of assets; a continuous cycle. Engine = <b>PDCA (Plan-Do-Check-Act)</b>. Built on CIA + defense in depth.</span></div>
+    <div class="card"><span class="n">2. Audit &amp; Compliance</span><span class="note">Audit = process of checking controls work; Compliance = state of conforming to laws/policies. Audits measure compliance. Proves due diligence.</span></div>
+    <div class="card"><span class="n">3. IT Security Planning (process)</span><span class="note">Identify assets&rarr;assess risk&rarr;define requirements&rarr;select controls&rarr;policies&rarr;resources&rarr;implement&rarr;monitor. Strategic/Tactical/Operational. BCP/DRP, <b>RTO/RPO</b>.</span></div>
+    <div class="card"><span class="n">4. Policies &amp; Standards</span><span class="note">Policy&rarr;Standard&rarr;Guideline&rarr;Procedure. Frameworks: <b>ISO 27001 (ISMS)</b>, <b>NIST CSF (Identify/Protect/Detect/Respond/Recover)</b>, COBIT, PCI-DSS, CIS Controls.</span></div>
+    <div class="card"><span class="n">5. IT Security Governance</span><span class="note">Direction &amp; oversight (board/CISO) vs management (execution). Accountability at top, business alignment. Umbrella = <b>GRC</b>. Frameworks: COBIT, ISO 27014.</span></div>
+    <div class="card"><span class="n">6. IT Security Audits</span><span class="note">Internal vs external; compliance vs technical. <b>VA (list weaknesses) vs Pentest (exploit them)</b>. Process: scope&rarr;evidence&rarr;evaluate&rarr;report&rarr;follow-up. Audit trail, auditor independence.</span></div>
+    <div class="card"><span class="n">7. Compliance Management</span><span class="note">Continuous conformance to laws (GDPR, DPDP, HIPAA, SOX, PCI, IT Act) + internal policy. Due diligence (find risk) vs due care (mitigate) vs liability.</span></div>
+    <div class="card"><span class="n">8. Risk Assessment &amp; Mgmt &mdash; P1</span><span class="note">Identify&rarr;analyze&rarr;evaluate&rarr;treat&rarr;monitor (ISO 27005 / NIST 800-30). Qualitative (matrix) vs Quantitative (<b>SLE&times;ARO=ALE</b>). Four treatments (Avoid/Mitigate/Transfer/Accept).</span></div>
+    <div class="card"><span class="n">9. Risk Assessment &amp; Mgmt &mdash; P2</span><span class="note">Inherent vs <b>residual risk</b>; risk appetite; <b>risk register</b>; risk owner; control effectiveness (test it!); KRI early-warning. FAIR quantitative model.</span></div>
+    <div class="card"><span class="n">10. Incident Response &amp; Forensics</span><span class="note">IR lifecycle (NIST). Forensics: identify&rarr;preserve (imaging + hashing)&rarr;collect&rarr;analyze&rarr;report. <b>Chain of custody</b>, order of volatility, write blockers, Locard's principle.</span></div>
+    <div class="card"><span class="n">11. Awareness &amp; Training</span><span class="note">Humans = weakest link. <b>Awareness</b> (all, attitude) vs <b>Training</b> (role skill) vs <b>Education</b> (deep). Phishing sims + click-rate metric. Continuous &rarr; builds security culture.</span></div>
+    <div class="card"><span class="n">12. Metrics &amp; Reporting</span><span class="note">"Can't manage what you can't measure." SMART metrics. <b>KPI</b> (performance) vs <b>KRI</b> (risk). MTTD/MTTR, patch %, phishing click rate. Dashboards; exec vs technical reports; maturity models.</span></div>
+  </div>
+</div>
+
+<!-- UNIT 4 -->
+<div class="unit u4">
+  <div class="unit-head">UNIT 4 &mdash; Network Security &amp; Data Privacy</div>
+  <div class="grid">
+    <div class="card"><span class="n">1. Intro to Network Security &amp; Privacy</span><span class="note">Security = protect data from unauthorized access; Privacy = control lawful use of personal data. CIA + <b>AAA</b> (Authentication, Authorization, Accounting).</span></div>
+    <div class="card"><span class="n">2. Network Security Fundamentals</span><span class="note">OSI 7 / TCP-IP 4 layers. Segmentation (VLAN, <b>DMZ</b>). Access models DAC/MAC/<b>RBAC</b>/ABAC. Zero Trust ("never trust, always verify"), least privilege.</span></div>
+    <div class="card"><span class="n">3. Types of Network Attacks</span><span class="note">DoS/DDoS (availability), MitM, packet sniffing, spoofing (IP/ARP/DNS), session hijacking, replay, port scanning, DNS poisoning.</span></div>
+    <div class="card"><span class="n">4. Network Security Devices</span><span class="note">Firewall, IDS/IPS, proxy, NAC, <b>SIEM</b> (log correlation), UTM (all-in-one), honeypot (decoy), load balancer.</span></div>
+    <div class="card"><span class="n">5. Firewalls &amp; IDS/IPS</span><span class="note">Firewall types: packet-filter/stateful/proxy/NGFW; DMZ between two firewalls. <b>IDS = detect/alert; IPS = detect/block</b>. Signature vs anomaly. NIDS/HIDS. False positive/negative.</span></div>
+    <div class="card"><span class="n">6. VPNs &amp; Secure Remote Access</span><span class="note">Encrypted tunnel over public net. Remote-access vs site-to-site. <b>IPsec</b> (AH/ESP, transport/tunnel), SSL/TLS VPN, WireGuard. Split vs full tunneling, ZTNA.</span></div>
+    <div class="card"><span class="n">7. Wireless Network Security</span><span class="note">WEP(broken)&rarr;WPA&rarr;<b>WPA2 (AES)</b>&rarr;WPA3. Attacks: evil twin, rogue AP, war driving, deauth, KRACK. 802.1X / RADIUS for enterprise.</span></div>
+    <div class="card"><span class="n">8. Web Application Security</span><span class="note"><b>OWASP Top 10</b>: SQL injection, XSS, CSRF, broken auth/access control, misconfig. Defense: <b>input validation</b>, parameterized queries, output encoding, WAF, HTTPS.</span></div>
+    <div class="card"><span class="n">9. Data Privacy Principles &amp; Regs</span><span class="note">Principles: lawfulness, purpose limitation, <b>minimization</b>, accuracy, storage limit, accountability. Rights: access/erasure/portability. <b>GDPR</b> (72hr, 4%), DPDP 2023, HIPAA. Controller/Processor/DPO.</span></div>
+    <div class="card"><span class="n">10. Encryption &amp; Cryptography</span><span class="note"><b>Symmetric</b> (AES, same key, fast) vs <b>Asymmetric</b> (RSA/ECC, key pair) &rarr; hybrid (TLS). Hashing (SHA-256, integrity, salt). Digital signatures, PKI/CA/X.509. At rest / in transit / in use.</span></div>
+    <div class="card"><span class="n">11. Secure Transmission Protocols</span><span class="note"><b>TLS/SSL &rarr; HTTPS</b>, IPsec, SSH (replaces Telnet), SFTP/FTPS (replaces FTP), S/MIME &amp; PGP (email), DNSSEC. TLS handshake = hybrid crypto to set a session key.</span></div>
+    <div class="card"><span class="n">12. Backup &amp; Disaster Recovery</span><span class="note">Full / Incremental / Differential. <b>3-2-1 rule</b> (3 copies, 2 media, 1 offsite). RTO/RPO. Hot/warm/cold recovery sites. Part of BCP. Always TEST backups.</span></div>
+    <div class="card"><span class="n">13. Privacy Enhancing Tech (PETs)</span><span class="note">Anonymization (irreversible) vs Pseudonymization (reversible). Data masking, tokenization, differential privacy (noise), homomorphic encryption (compute on ciphertext), ZK proofs, SMPC.</span></div>
+    <div class="card"><span class="n">14. Privacy Policies &amp; Consent</span><span class="note">Policy discloses collection/use/rights. Consent: freely given, specific, informed, unambiguous, <b>opt-in</b>, easily withdrawable, granular, documented. Privacy by design/default. CMPs, cookies.</span></div>
+    <div class="card"><span class="n">15. Securing Cloud Environments</span><span class="note">IaaS/PaaS/SaaS; public/private/hybrid. <b>Shared Responsibility Model</b> (provider = OF cloud, customer = IN cloud). #1 threat = misconfig. Defense: IAM+MFA, encryption, CASB, CSPM.</span></div>
+  </div>
+</div>
+
+<!-- UNIT 5 -->
+<div class="unit u5">
+  <div class="unit-head">UNIT 5 &mdash; Physical Security</div>
+  <div class="grid">
+    <div class="card"><span class="n">1. Intro to Physical Security</span><span class="note">Protect people/hardware/facilities from physical harm. First &amp; last line ("touch it = own it"). Model = the <b>4 D's: Deter, Delay, Detect, Respond</b>. Controls can be deterrent/preventive/detective/corrective.</span></div>
+    <div class="card"><span class="n">2. Importance of Physical Security</span><span class="note">Protects lives (top priority), assets, enables ALL logical security, prevents physical breaches (stolen drives), ensures continuity, meets compliance (ISO 27001 A.11). Cyber-physical convergence.</span></div>
+    <div class="card"><span class="n">3. Physical Threats &amp; Vulnerabilities</span><span class="note">Human (theft, tailgating, sabotage), natural (fire/flood), infrastructure (power/HVAC). Techniques: <b>tailgating/piggybacking</b>, shoulder surfing, dumpster diving, lock picking, RFID skimming.</span></div>
+    <div class="card"><span class="n">4. Risk Assessment &amp; Site Survey</span><span class="note">Physical Risk = Likelihood&times;Impact; on-site walkthrough. Concentric layers (defense in depth). <b>CPTED</b>: natural surveillance, natural access control, territorial reinforcement, maintenance.</span></div>
+    <div class="card"><span class="n">5. Access Control Systems</span><span class="note">Factors: have / know / are. EAC (RFID/smart card/PIN), biometrics (<b>FAR/FRR/CER</b>). <b>Mantrap</b> defeats tailgating. RBAC applied physically; entry logs = audit trail.</span></div>
+    <div class="card"><span class="n">6. Video Surveillance &amp; CCTV</span><span class="note"><b>Detective + deterrent</b> control (camera detects, sign deters). DVR/NVR, camera types (PTZ/dome/IP/thermal). Retention, blind spots, AI analytics. Cameras themselves hackable; privacy compliance.</span></div>
+    <div class="card"><span class="n">7. Intrusion Detection &amp; Alarms</span><span class="note">Sensors: PIR motion, door/window contacts, glass-break, vibration, IR beams. Flow: sensor&rarr;panel&rarr;alarm&rarr;monitoring&rarr;response. Local vs central monitoring. Minimize false alarms.</span></div>
+    <div class="card"><span class="n">8. Perimeter Security &amp; Fencing</span><span class="note">Outermost layer &mdash; deters + delays. Fence height (~1m casual, ~2.4m + wire determined). Bollards (vehicle ramming), clear zones (visibility), perimeter sensors.</span></div>
+    <div class="card"><span class="n">9. Security Lighting &amp; Signage</span><span class="note">Lighting: continuous/standby/emergency; kill shadows, avoid glare, backup power. Signage = <b>deterrent + legal notice</b> ("CCTV in operation"). Sign deters, camera detects.</span></div>
+    <div class="card"><span class="n">10. Visitor Management &amp; Procedures</span><span class="note">Sign-in log, ID verification, expiring badges, <b>escort policy</b>, pre-authorization, VMS. Anti-tailgating: mantraps + "challenge strangers" culture.</span></div>
+    <div class="card"><span class="n">11. Locks and Keys</span><span class="note">Mechanical (pin-tumbler, deadbolt), combination, electronic/smart. <b>Key management</b>: master keying (single point of failure), control policy, re-key on loss. Attacks: picking, bumping, duplication.</span></div>
+    <div class="card"><span class="n">12. Security Personnel &amp; Guards</span><span class="note">Most flexible control &mdash; can <b>RESPOND</b> &amp; reason (machines can't). Posts vs patrols, guard tours, in-house vs contract, post orders, use-of-force. Weakness: fatigue, cost, insider risk.</span></div>
+    <div class="card"><span class="n">13. Emergency &amp; Crisis Management</span><span class="note">EAP, evacuation (assembly points, headcount), fire safety (<b>clean-agent gas</b> for server rooms), BCP/DR (RTO/RPO), incident command, drills. <b>Life safety first.</b></span></div>
+    <div class="card"><span class="n">14. Physical Security Policies</span><span class="note">Clean desk / clear screen, access, visitor, key mgmt, <b>secure disposal</b> (shredding, drive wiping/degaussing), removable-media control. ISO 27001 Annex A.7, PCI Req 9.</span></div>
+    <div class="card"><span class="n">15. Physical Audits &amp; Inspections</span><span class="note">Audit vs inspection vs <b>physical pentest</b> (tailgate/pick to test). Checklist, review access logs + CCTV, test alarm response. CAPA, auditor independence, PDCA loop.</span></div>
+  </div>
+</div>
+
+</body>
+</html>

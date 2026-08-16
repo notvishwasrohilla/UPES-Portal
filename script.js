@@ -353,6 +353,47 @@
     updateCounts();
   }
 
+  // ----- Feedback: course forms + star rating -----
+  const fbBody = document.getElementById("fbBody");
+  if (fbBody) {
+    const forms = [
+      { course: "Compiler Design", faculty: "Mohd Hanief Wani", name: "End-semester TQ feedback", window: "21 Apr – 31 May 2026", status: "completed" },
+      { course: "Statistics and Data Analysis", faculty: "Vivek Yadav", name: "End-semester TQ feedback", window: "21 Apr – 31 May 2026", status: "completed" },
+      { course: "Advance Communication II", faculty: "Muskan Bhageria", name: "End-semester TQ feedback", window: "21 Apr – 31 May 2026", status: "completed" },
+      { course: "Information & Cyber Security", faculty: "Dr. Richa Kumari", name: "Mid-term TQ feedback", window: "20 Jul – 05 Aug 2026", status: "pending" },
+      { course: "Software Engineering", faculty: "Dr. Keshav Sinha", name: "Mid-term TQ feedback", window: "20 Jul – 05 Aug 2026", status: "pending" },
+      { course: "Cloud Computing", faculty: "A. Sharma", name: "Mid-term TQ feedback", window: "20 Jul – 05 Aug 2026", status: "pending" }
+    ];
+    const meta = { completed: { label: "Completed", cls: "ok" }, pending: { label: "Pending", cls: "warn" } };
+    const counts = { completed: 0, pending: 0 };
+    forms.forEach((f) => {
+      counts[f.status]++;
+      const action = f.status === "completed" ? `<span class="link">Download</span>` : `<button class="btn" type="button">Give feedback</button>`;
+      const tr = document.createElement("tr");
+      tr.innerHTML =
+        `<td>${f.course}<div class="cat">${f.faculty}</div></td><td>${f.name}</td><td>${f.window}</td>` +
+        `<td><span class="pill pill--${meta[f.status].cls}">${meta[f.status].label}</span></td><td>${action}</td>`;
+      fbBody.appendChild(tr);
+    });
+    const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+    set("fbTotal", forms.length);
+    set("fbDone", counts.completed);
+    set("fbPending", counts.pending);
+  }
+
+  const starRate = document.getElementById("starRate");
+  if (starRate) {
+    const stars = starRate.querySelectorAll(".star");
+    const out = document.getElementById("starVal");
+    stars.forEach((s) => {
+      s.addEventListener("click", () => {
+        const rating = +s.dataset.val;
+        stars.forEach((x) => x.classList.toggle("is-on", +x.dataset.val <= rating));
+        if (out) out.textContent = rating + " / 5";
+      });
+    });
+  }
+
   // ----- Generic show/hide toggle ([data-toggle="elementId"]) -----
   document.querySelectorAll("[data-toggle]").forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UPES Portal — Feedback</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.1.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-logo"><i class="ti ti-school"></i></span>
+        <span class="brand-name">UPES Portal</span>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="nav-item"><i class="ti ti-layout-dashboard"></i><span>Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="ti ti-user"></i><span>Profile</span></a>
+        <a href="timetable.html" class="nav-item"><i class="ti ti-calendar"></i><span>Time table</span></a>
+        <a href="attendance.html" class="nav-item"><i class="ti ti-checkbox"></i><span>Attendance</span></a>
+        <a href="courses.html" class="nav-item"><i class="ti ti-book"></i><span>Courses</span></a>
+        <a href="exams.html" class="nav-item"><i class="ti ti-certificate"></i><span>Exams</span></a>
+        <a href="fees.html" class="nav-item"><i class="ti ti-wallet"></i><span>Fees</span></a>
+        <a href="requests.html" class="nav-item"><i class="ti ti-help"></i><span>Requests</span></a>
+        <a href="circulars.html" class="nav-item"><i class="ti ti-news"></i><span>Circulars</span></a>
+        <a href="hostel.html" class="nav-item"><i class="ti ti-building"></i><span>Hostel</span></a>
+        <a href="feedback.html" class="nav-item is-active"><i class="ti ti-message-2"></i><span>Feedback</span></a>
+      </nav>
+      <div class="nav-footer">
+        <a href="#" class="nav-item"><i class="ti ti-logout"></i><span>Sign out</span></a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle menu"><i class="ti ti-menu-2"></i></button>
+        <div class="search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search courses, requests, notices" aria-label="Search" />
+        </div>
+        <button class="icon-btn" aria-label="Notifications"><i class="ti ti-bell"></i><span class="badge">3</span></button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+        <div class="avatar" title="Vishwas Rohilla">VR</div>
+      </header>
+
+      <main class="content content--scroll" id="content">
+        <div class="page-head"><h1>Feedback</h1><p class="muted">Course &amp; faculty feedback and general suggestions</p></div>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="course" role="tab">Course feedback</button>
+          <button class="tab" data-tab="my" role="tab">My feedback</button>
+        </div>
+
+        <!-- Course feedback -->
+        <section class="tab-panel is-active" data-panel="course">
+          <div class="metrics metrics--3">
+            <div class="tile tile--metric"><span class="metric-label">Total forms</span><span class="metric-value" id="fbTotal">—</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Completed</span><span class="metric-value" id="fbDone">—</span></div>
+            <div class="tile tile--metric"><span class="metric-label">Pending</span><span class="metric-value" id="fbPending">—</span></div>
+          </div>
+          <div class="tile">
+            <div class="tile-head"><h2>Teaching quality feedback</h2><span class="link">Refresh</span></div>
+            <table class="grades">
+              <thead><tr><th>Course &amp; faculty</th><th>Feedback</th><th>Window</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody id="fbBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- My feedback -->
+        <section class="tab-panel" data-panel="my">
+          <div class="tile">
+            <h2>Share feedback</h2>
+            <div class="form-grid">
+              <div class="field"><label>Category</label><select class="select"><option>Course</option><option>Faculty</option><option>Facilities</option><option>Portal / IT</option><option>Other</option></select></div>
+              <div class="field"><label>Rating</label>
+                <div class="stars" id="starRate">
+                  <i class="ti ti-star star" data-val="1" role="button" aria-label="1 star"></i>
+                  <i class="ti ti-star star" data-val="2" role="button" aria-label="2 stars"></i>
+                  <i class="ti ti-star star" data-val="3" role="button" aria-label="3 stars"></i>
+                  <i class="ti ti-star star" data-val="4" role="button" aria-label="4 stars"></i>
+                  <i class="ti ti-star star" data-val="5" role="button" aria-label="5 stars"></i>
+                  <span class="stars-val" id="starVal">Not rated</span>
+                </div>
+              </div>
+              <div class="field" style="grid-column:1 / -1"><label>Comments</label><textarea class="textarea" placeholder="Tell us what's working and what could be better"></textarea></div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--primary" style="width:auto"><i class="ti ti-send"></i> Submit feedback</button>
+            </div>
+          </div>
+
+          <div class="tile">
+            <h2>Your past feedback</h2>
+            <div class="fb-past-item">
+              <div class="notice-ic"><i class="ti ti-message-2"></i></div>
+              <div class="notice-main"><div class="notice-title">Portal is slow during registration windows</div><div class="notice-meta">Portal / IT · 18 Jul 2026</div></div>
+              <span class="fb-stars">★★☆☆☆</span>
+            </div>
+            <div class="fb-past-item">
+              <div class="notice-ic"><i class="ti ti-message-2"></i></div>
+              <div class="notice-main"><div class="notice-title">Excellent hands-on labs in Cyber Security</div><div class="notice-meta">Course · 02 Jul 2026</div></div>
+              <span class="fb-stars">★★★★★</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

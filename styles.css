@@ -421,3 +421,12 @@ h2 { font-size: 14px; font-weight: 600; }
   .notice { flex-wrap: wrap; }
   .notice-act { flex-basis: 100%; padding-left: 52px; }
 }
+
+/* ===== Feedback ===== */
+.stars { display: flex; align-items: center; gap: 6px; }
+.star { cursor: pointer; color: var(--text-muted); font-size: 24px; line-height: 1; transition: color .1s; }
+.star.is-on { color: var(--warning); }
+.stars-val { margin-left: 8px; font-size: 12px; color: var(--text-secondary); }
+.fb-past-item { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border); }
+.fb-past-item:first-child { border-top: none; }
+.fb-stars { color: var(--warning); font-size: 14px; letter-spacing: 2px; white-space: nowrap; flex-shrink: 0; }
